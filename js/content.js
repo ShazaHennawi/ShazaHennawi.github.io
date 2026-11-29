@@ -195,7 +195,6 @@ const GRAPHICS = [
       "assets/img/graphics/stay-human-6.jpg",
     ] },
   { type: "video", title: "Red tray animation", src: "assets/media/red-tray.mp4", poster: "assets/img/graphics/red-tray-poster.jpg" },
-  { type: "image", title: "Hands collage", src: "assets/img/graphics/collage-hands.png" },
   { type: "video", title: "CARFAX logo animation", src: "assets/media/graphic-loop.mp4", wide: true },
   { type: "video", title: "Uranus ad", src: "assets/media/uranus-ad.mp4", poster: "assets/img/graphics/uranus-poster.png" },
   { type: "image", title: "Felt", src: "assets/img/graphics/felt.jpg" },
