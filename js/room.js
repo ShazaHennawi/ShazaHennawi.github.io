@@ -160,12 +160,18 @@
     snacks._t = setTimeout(() => snacks.classList.remove("open"), 3500);
   }
   snacks.addEventListener("click", openStash);
+  // labels only stay while the mouse is over the item
+  function hideOnLeave(el, bubble, extra) {
+    el.addEventListener("mouseleave", () => { bubble.classList.remove("show"); clearTimeout(bubble._t); extra?.(); });
+  }
+  hideOnLeave(snacks, document.getElementById("stash-bubble"), () => snacks.classList.remove("open"));
   snacks.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openStash(); } });
   const figure = document.getElementById("figure");
   figure.addEventListener("click", () => {
     figure.classList.remove("wiggle"); void figure.offsetWidth; figure.classList.add("wiggle");
     pop(document.getElementById("figure-bubble"), ROOM.figure, 2500);
   });
+  hideOnLeave(figure, document.getElementById("figure-bubble"));
 
   /* ---------- framed certificate → lightbox ---------- */
   const certBox = document.getElementById("cert-box");
