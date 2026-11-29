@@ -152,14 +152,12 @@ body.night .night-only { opacity: 1; }
   background: linear-gradient(180deg, rgba(19,161,142,.96) 0%, rgba(19,161,142,.9) 60%, rgba(19,161,142,.55) 85%, rgba(19,161,142,0) 100%);
   color: #fff; pointer-events: none;
 }
-body.night .intro { background: linear-gradient(180deg, rgba(20,40,48,.92) 0%, rgba(20,40,48,.85) 60%, rgba(20,40,48,.5) 85%, rgba(20,40,48,0) 100%); padding-left: 64px; }
+body.night .intro { background: linear-gradient(180deg, rgba(20,40,48,.92) 0%, rgba(20,40,48,.85) 60%, rgba(20,40,48,.5) 85%, rgba(20,40,48,0) 100%); }
 .intro p { margin: 0; font-size: clamp(11px, 1vw, 15px); line-height: 1.6; white-space: pre-line; text-shadow: 0 1px 3px rgba(0,0,0,.35); }
 .intro p::after { content: "▍"; animation: blink 1s steps(1) infinite; opacity: .8; }
 .intro.done p::after { display: none; }
 @keyframes blink { 50% { opacity: 0; } }
-.moon { position: fixed; left: calc(var(--room-left, 0px) + 18px); top: calc(var(--room-top, 0px) + 26px); z-index: 11; color: #fff; font-size: 40px; opacity: 0; transition: opacity .6s; pointer-events: none; }
-body.night .moon { opacity: 1; }
-
+body.night 
 .toggle {
   position: fixed; left: 50%; top: 22px; transform: translateX(-50%); z-index: 12;
   width: 82px; height: 41px; border-radius: 999px; border: 0; background: rgba(255,255,255,.92); cursor: pointer;
