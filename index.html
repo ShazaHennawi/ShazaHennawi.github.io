@@ -7,7 +7,7 @@
   <meta name="description" content="Shaza Hennawi, product & visual designer. Welcome to my living room.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/room.css?v=2">
+  <link rel="stylesheet" href="css/room.css?v=3">
   <link rel="preload" as="image" href="assets/img/room/bg-day.jpg">
 </head>
 <body>
@@ -47,6 +47,12 @@
       <button class="water-btn" id="water" style="left:1150px;top:388px">💧 Water</button>
       <div class="drops" id="drops" style="left:1180px;top:420px"></div>
 
+      <!-- Framed certificate on the wall → opens the full certificate -->
+      <button class="item cert" id="cert" style="left:705px;top:150px;width:96px" aria-label="Open my CARFAX certificate of employment">
+        <span class="cert-frame"><img src="assets/img/room/certificate-thumb.jpg" alt=""></span>
+      </button>
+      <span class="tag cert-tag" style="left:690px;top:300px">My CARFAX certificate 📜</span>
+
       <!-- Side table & phone -->
       <img class="layer" src="assets/img/room/side-table-day.png" data-night="assets/img/room/side-table-night.png" style="left:673px;top:410px;width:148px" alt="">
       <button class="item phone" id="phone" style="left:693px;top:412px;width:82px" aria-label="Pick up the phone">
@@ -76,11 +82,18 @@
   <!-- Fixed UI (not scaled with the room) -->
   <section class="intro" id="intro" aria-live="polite"><p id="intro-text"></p></section>
   <span class="moon" aria-hidden="true">☾</span>
+  <div class="lightbox" id="cert-box" role="dialog" aria-modal="true" aria-label="CARFAX certificate of employment" hidden>
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="cert-close" aria-label="Close">✕</button>
+      <img src="assets/img/room/certificate.jpg" alt="Certificate of Employment from CARFAX Europe GmbH for Shaza Hennawi, Working Student Interactive Graphic Design, September 2023 to September 2025" loading="lazy">
+      <a class="lightbox-link" href="assets/cv/Carfax_Certificate_of_Employment.pdf" target="_blank" rel="noopener">Open the PDF ↗</a>
+    </div>
+  </div>
   <nav class="room-cv" id="room-cv" aria-label="CV"></nav>
   <button class="toggle" id="toggle" aria-label="Switch day / night"><span class="knob" id="knob">🌞</span></button>
   <p class="hint">Tip: drag sideways to look around →</p>
 
-  <script src="js/content.js?v=2"></script>
-  <script src="js/room.js?v=2"></script>
+  <script src="js/content.js?v=3"></script>
+  <script src="js/room.js?v=3"></script>
 </body>
 </html>

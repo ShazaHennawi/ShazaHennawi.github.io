@@ -144,6 +144,16 @@
     else typeIntro(ROOM.night.intro);
   });
 
+  /* ---------- framed certificate → lightbox ---------- */
+  const certBox = document.getElementById("cert-box");
+  const certBtn = document.getElementById("cert");
+  function openCert() { certBox.hidden = false; requestAnimationFrame(() => certBox.classList.add("show")); document.getElementById("cert-close").focus(); }
+  function closeCert() { certBox.classList.remove("show"); setTimeout(() => { certBox.hidden = true; }, 250); certBtn.focus(); }
+  certBtn.addEventListener("click", openCert);
+  document.getElementById("cert-close").addEventListener("click", closeCert);
+  certBox.addEventListener("click", e => { if (e.target === certBox) closeCert(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !certBox.hidden) closeCert(); });
+
   /* ---------- record player ---------- */
   const audio = document.getElementById("jazz");
   const timeEl = document.getElementById("record-time");

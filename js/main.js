@@ -163,9 +163,27 @@ const ICONS = {
 
 function renderAbout() {
   const soc = $("#socials");
-  if (soc) soc.innerHTML = SITE.socials.map(s => s.url
-    ? `<a href="${esc(s.url)}" target="_blank" rel="noopener" aria-label="${s.icon}">${ICONS[s.icon] || s.icon}</a>`
-    : `<span aria-hidden="true">${ICONS[s.icon] || ""}</span>`).join("");
+  if (soc) {
+    const used = SITE.socials.filter(s => s.url); // networks without a link are hidden
+    soc.style.setProperty("--cols", used.length || 1);
+    soc.innerHTML = used.map(s => `
+      <a class="social-card" href="${esc(s.url)}" target="_blank" rel="noopener">
+        <span class="social-icon">${ICONS[s.icon] || ""}</span>
+        <span class="social-text"><b>${esc(s.handle || s.icon)}</b>${s.text ? `<small>${esc(s.text)}</small>` : ""}</span>
+        <span class="social-arrow" aria-hidden="true">↗</span>
+      </a>`).join("");
+    const ig = SITE.socials.find(s => s.icon === "instagram" && s.url);
+    const tiles = SITE.instagramPreview || [];
+    if (ig && tiles.length) {
+      soc.insertAdjacentHTML("afterend", `
+        <section class="ig-preview reveal" aria-label="Recent Instagram posts">
+          <header><span>${ICONS.instagram}<b>${esc(ig.handle || "Instagram")}</b></span>
+            <a class="ig-follow" href="${esc(ig.url)}" target="_blank" rel="noopener">Follow ↗</a></header>
+          <div class="ig-grid">${tiles.map(src => `
+            <a href="${esc(ig.url)}" target="_blank" rel="noopener" aria-label="See this post on Instagram"><img src="${esc(src)}" alt="" loading="lazy"></a>`).join("")}</div>
+        </section>`);
+    }
+  }
 
   const sk = $("#skills");
   if (sk) sk.innerHTML = SKILLS.map(s => `

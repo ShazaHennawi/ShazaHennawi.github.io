@@ -19,11 +19,23 @@ const SITE = {
   ],
 
   // Social links on the About page. Leave url as "" to hide one.
+  // handle and text are shown next to the icon.
   socials: [
-    { icon: "instagram", url: "https://instagram.com/shaza_studioo" },
-    { icon: "linkedin",  url: "https://www.linkedin.com/in/shaza-hennawi-b8a890184/" },
-    { icon: "tiktok",    url: "" },
-    { icon: "pinterest", url: "" },
+    { icon: "instagram", url: "https://instagram.com/shaza_studioo", handle: "@shaza_studioo", text: "Design carousels, posters and visual experiments" },
+    { icon: "linkedin",  url: "https://www.linkedin.com/in/shaza-hennawi-b8a890184/", handle: "Shaza Hennawi", text: "My work experience and thoughts on product design" },
+    { icon: "tiktok",    url: "", handle: "", text: "" },
+    { icon: "pinterest", url: "", handle: "", text: "" },
+  ],
+
+  // Instagram-style preview grid under the social links (6 images work best).
+  // Each tile links to your Instagram. Leave the list empty to hide the grid.
+  instagramPreview: [
+    "assets/img/graphics/ketchup-1.jpg",
+    "assets/img/graphics/stay-human-1.jpg",
+    "assets/img/graphics/peak-end-1.jpg",
+    "assets/img/graphics/stay-human-2.jpg",
+    "assets/img/graphics/extra-click-1.jpg",
+    "assets/img/graphics/stay-human-5.jpg",
   ],
 
   // Contact form. Leave formEndpoint empty to open the visitor's email app.
