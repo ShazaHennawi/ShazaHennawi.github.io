@@ -53,22 +53,24 @@ body.night .tag, body.night .bubble { background: linear-gradient(135deg, rgba(2
 /* TV: grows slightly from its base on hover, so it stays standing on the sideboard */
 .tv { transform-origin: 50% 96%; }
 .item.link.tv:hover, .item.link.tv:focus-visible { transform: scale(1.025); filter: drop-shadow(0 6px 8px rgba(0,0,0,.15)); }
-/* Everything drawn on the screen is clipped to the exact shape of the glass
-   (tv-screen-mask.png, same 540×636 frame as tv.png; glass box x 43–311, y 323–575). */
-.tv .screen { position: absolute; inset: 0; pointer-events: none;
-  -webkit-mask: url("../assets/img/room/tv-screen-mask.png") 0 0 / 100% 100% no-repeat;
-          mask: url("../assets/img/room/tv-screen-mask.png") 0 0 / 100% 100% no-repeat; }
-.tv .crt { position: absolute; left: 7.96%; top: 50.79%; width: 49.81%; height: 39.78%; }
+/* Switched off: the whole painted off-TV (tv-off-2.png) replaces the on-TV
+   (tv-on.png, aligned to it). */
+.tv .tv-on, .tv .tv-off-img { transition: none; }
+.tv .tv-off-img { position: absolute; left: 0; top: 0; opacity: 0; }
+body.tv-off .tv .tv-off-img { opacity: 1; }
+body.tv-off .tv .tv-on { opacity: 0; }
 
-/* Switched-off tube: the painted dark-screen TV (tv-off.png, aligned to tv.png);
-   only its glass shows, through the mask above */
-.tv .screen-off { position: absolute; left: 0; top: 0; width: 100%; opacity: 0; transition: none; }
-body.tv-off .tv .screen-off { opacity: 1; }
+/* The switch-off animation is clipped to the exact shape of the glass
+   (tv-screen-mask-2.png, same 540×636 frame; glass box x 44–311, y 325–576). */
+.tv .screen { position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: url("../assets/img/room/tv-screen-mask-2.png") 0 0 / 100% 100% no-repeat;
+          mask: url("../assets/img/room/tv-screen-mask-2.png") 0 0 / 100% 100% no-repeat; }
+.tv .crt { position: absolute; left: 8.15%; top: 51.1%; width: 49.63%; height: 39.62%; }
 
 /* Old-CRT switch-off: a copy of the picture flares, collapses to a bright
    line, then to a dot (and the reverse when switching on). */
 .tv .crt { overflow: hidden; visibility: hidden; }
-.tv .crt img { position: absolute; left: -15.99%; top: -127.67%; width: 200.74%; max-width: none; transition: none; }
+.tv .crt img { position: absolute; left: -16.42%; top: -128.97%; width: 201.49%; max-width: none; transition: none; }
 .tv .crt::after { content: ""; position: absolute; inset: 0; opacity: 0;
   background: radial-gradient(ellipse at center, #fff 0%, #eafcff 55%, #bfe9f5 100%); }
 .tv .crt.off, .tv .crt.on { visibility: visible; }
