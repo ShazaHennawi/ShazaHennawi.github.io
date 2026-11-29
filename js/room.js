@@ -170,9 +170,24 @@
   document.querySelector(".tv").addEventListener("click", e => {
     if (!night) return; // daytime: the TV opens the graphics page
     e.preventDefault();
-    const off = body.classList.toggle("tv-off");
-    if (off) typeIntro(["Thank you 💚", "Sweet dreams 🌙"]);
-    else typeIntro(ROOM.night.intro);
+    const off = !body.classList.contains("tv-off");
+    const animate = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    crt.className = "crt";
+    if (off) {
+      body.classList.add("tv-off");          // dark glass goes underneath right away
+      if (animate) { void crt.offsetWidth; crt.className = "crt off"; }
+      typeIntro(["Thank you 💚", "Sweet dreams 🌙"]);
+    } else {
+      if (animate) { void crt.offsetWidth; crt.className = "crt on"; }
+      else body.classList.remove("tv-off");
+      typeIntro(ROOM.night.intro);
+    }
+  });
+  const crt = document.querySelector(".tv .crt");
+  crt.addEventListener("animationend", e => {
+    if (e.target !== crt) return;           // ignore the ::after flash
+    if (crt.classList.contains("on")) body.classList.remove("tv-off");
+    crt.className = "crt";
   });
 
   /* ---------- little pop-up bubbles (snack cabinet, figurine) ---------- */

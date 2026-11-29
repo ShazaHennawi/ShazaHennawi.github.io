@@ -53,8 +53,33 @@ body.night .tag, body.night .bubble { background: linear-gradient(135deg, rgba(2
 /* TV: grows slightly from its base on hover, so it stays standing on the sideboard */
 .tv { transform-origin: 50% 96%; }
 .item.link.tv:hover, .item.link.tv:focus-visible { transform: scale(1.025); filter: drop-shadow(0 6px 8px rgba(0,0,0,.15)); }
-.tv .screen-off { position: absolute; left: 0; top: 0; width: 100%; opacity: 0; transition: opacity .6s; pointer-events: none; }
+.tv .screen-off { position: absolute; left: 0; top: 0; width: 100%; opacity: 0; transition: none; pointer-events: none; }
 body.tv-off .tv .screen-off { opacity: 1; }
+
+/* Old-CRT switch-off: a copy of the picture, clipped to the glass, flares,
+   collapses to a bright line, then to a dot (and the reverse when switching on).
+   Glass area in tv.png (540×636): x 46–308, y 326–572. */
+.tv .crt { position: absolute; left: 8.52%; top: 51.26%; width: 48.52%; height: 38.68%;
+  overflow: hidden; border-radius: 11% / 12%; pointer-events: none; visibility: hidden; }
+.tv .crt img { position: absolute; left: -17.56%; top: -132.52%; width: 206.1%; max-width: none; transition: none; }
+.tv .crt::after { content: ""; position: absolute; inset: 0; opacity: 0;
+  background: radial-gradient(ellipse at center, #fff 0%, #eafcff 55%, #bfe9f5 100%); }
+.tv .crt.off, .tv .crt.on { visibility: visible; }
+.tv .crt.off { animation: crt-off .6s cubic-bezier(.6,0,.4,1) forwards; }
+.tv .crt.off::after { animation: crt-flash .6s linear forwards; }
+.tv .crt.on { animation: crt-off .5s cubic-bezier(.6,0,.4,1) reverse forwards; }
+.tv .crt.on::after { animation: crt-flash .5s linear reverse forwards; }
+@keyframes crt-off {
+  0%   { transform: scale(1, 1); opacity: 1; }
+  45%  { transform: scale(1, .012); opacity: 1; }
+  80%  { transform: scale(.04, .012); opacity: 1; }
+  100% { transform: scale(0, 0); opacity: 0; }
+}
+@keyframes crt-flash {
+  0%   { opacity: 0; }
+  30%  { opacity: .85; }
+  45%, 100% { opacity: 1; }
+}
 
 /* Sideboard snacks: doors fade on hover to reveal snacks */
 .snacks-wrap .snacks { position: absolute; opacity: 0; transform: translateY(8px) scale(.96); transition: .4s cubic-bezier(.3,1.5,.5,1); z-index: 2; pointer-events: none; }
