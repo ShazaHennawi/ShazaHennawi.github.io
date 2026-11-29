@@ -42,6 +42,24 @@
   addEventListener("resize", fit);
   vp.addEventListener("scroll", () => document.querySelector(".hint")?.classList.add("hide"), { once: true });
 
+  /* ---------- "My CV" menu (CVs are listed in content.js → SITE.cvs) ---------- */
+  (function renderCv() {
+    const el = document.getElementById("room-cv");
+    const cvs = (typeof SITE !== "undefined" && SITE.cvs) || [];
+    if (!el || !cvs.length) return;
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    if (cvs.length === 1) {
+      el.innerHTML = `<a class="cv-btn" href="${esc(cvs[0].url)}" target="_blank" rel="noopener">My CV</a>`;
+      return;
+    }
+    el.innerHTML = `<details class="cv-menu">
+      <summary class="cv-btn">My CV <span aria-hidden="true">▾</span></summary>
+      <div class="cv-list">${cvs.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)} <span aria-hidden="true">↗</span></a>`).join("")}</div>
+    </details>`;
+    const menu = el.querySelector(".cv-menu");
+    document.addEventListener("click", e => { if (!menu.contains(e.target)) menu.open = false; });
+  })();
+
   /* ---------- day / night ---------- */
   const swapImgs = [...document.querySelectorAll("[data-night]")];
   swapImgs.forEach(img => { img.dataset.day = img.getAttribute("src"); });

@@ -119,6 +119,34 @@ body.night .moon { opacity: 1; }
 }
 body.night .toggle .knob { left: 4px; background: #fbd38d; }
 
+/* "My CV" button + menu, top-right inside the room's border */
+.room-cv {
+  position: fixed; z-index: 12;
+  top: calc(var(--room-top, 0px) + 26px);
+  right: calc(100vw - var(--room-left, 0px) - var(--room-w, 100vw) + 22px);
+}
+.cv-btn {
+  display: inline-block; background: #ffd640; color: #1c1c1c; text-decoration: none;
+  font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .02em;
+  padding: 8px 22px; border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.15);
+  transition: transform .2s ease;
+}
+.cv-btn:hover { transform: translateY(-2px) rotate(-2deg); }
+.cv-menu { position: relative; }
+.cv-menu summary { list-style: none; cursor: pointer; user-select: none; }
+.cv-menu summary::-webkit-details-marker { display: none; }
+.cv-menu summary span { display: inline-block; margin-left: 4px; transition: transform .2s; }
+.cv-menu[open] summary span { transform: rotate(180deg); }
+.cv-list {
+  position: absolute; right: 0; top: calc(100% + 8px); min-width: 210px;
+  background: #fff; border-radius: 14px; padding: 6px; box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+.cv-list a {
+  display: block; padding: 10px 14px; border-radius: 10px; white-space: nowrap;
+  color: #1c1c1c; text-decoration: none; font: 600 13px var(--mono);
+}
+.cv-list a:hover, .cv-list a:focus-visible { background: #ffd640; }
+
 .hint { display: none; position: fixed; bottom: 16px; right: 16px; z-index: 10; margin: 0; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,.45); color: #fff; font-size: 12px; pointer-events: none; transition: opacity .6s; }
 .pan-mode .hint { display: block; }
 .hint.hide { opacity: 0; }
@@ -127,7 +155,10 @@ body.night .toggle .knob { left: 4px; background: #fbd38d; }
   .toggle { top: auto; bottom: 16px; left: 16px; transform: none; }
   .intro { width: calc(100vw - 24px); }
   .intro p { font-size: 12px; }
-  .hint { bottom: 24px; }
+  .hint { bottom: 72px; }
+  /* phones: the intro fills the top, so the CV button moves to the bottom-right and its menu opens upward */
+  .room-cv { top: auto; bottom: 16px; right: 16px; }
+  .cv-list { top: auto; bottom: calc(100% + 8px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
