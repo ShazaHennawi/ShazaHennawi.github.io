@@ -109,14 +109,6 @@ const ROOM = {
    caseStudy : optional page on THIS site, e.g. "researchpreneurs.html"
    --------------------------------------------------------------------- */
 const PROJECTS = [
-  { // Tuck
-    color: "#faa5cf", ink: "#72243e",
-    category: "AI-native product design",
-    title: "Personal AI companion and calm daily digest",
-    year: "2025",
-    media: { type: "monitor", src: "" },
-    live: null,
-  },
   { // Skyfy
     color: "#ffd640", ink: "#633806",
     category: "UX/UI design",
