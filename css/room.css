@@ -58,17 +58,12 @@ body.night .tag, body.night .bubble { background: linear-gradient(135deg, rgba(2
 .tv .screen { position: absolute; inset: 0; pointer-events: none;
   -webkit-mask: url("../assets/img/room/tv-screen-mask.png") 0 0 / 100% 100% no-repeat;
           mask: url("../assets/img/room/tv-screen-mask.png") 0 0 / 100% 100% no-repeat; }
-.tv .glass, .tv .crt { position: absolute; left: 7.96%; top: 50.79%; width: 49.81%; height: 39.78%; }
+.tv .crt { position: absolute; left: 7.96%; top: 50.79%; width: 49.81%; height: 39.78%; }
 
-/* Switched-off tube: dark, slightly curved glass, shaded under the frame,
-   with a faint window glint and one soft diagonal reflection */
-.tv .glass { opacity: 0; transition: none;
-  background:
-    radial-gradient(ellipse 16% 9% at 24% 17%, rgba(255,255,255,.16), transparent 100%),
-    linear-gradient(118deg, transparent 20%, rgba(220,240,240,.09) 28%, rgba(220,240,240,.03) 37%, transparent 44%),
-    radial-gradient(ellipse 75% 70% at 44% 42%, #33474a 0%, #223234 42%, #131d1f 78%, #080e0f 100%);
-  box-shadow: inset 0 0 22px 8px rgba(0,0,0,.55), inset 0 6px 10px rgba(0,0,0,.6); }
-body.tv-off .tv .glass { opacity: 1; }
+/* Switched-off tube: the painted dark-screen TV (tv-off.png, aligned to tv.png);
+   only its glass shows, through the mask above */
+.tv .screen-off { position: absolute; left: 0; top: 0; width: 100%; opacity: 0; transition: none; }
+body.tv-off .tv .screen-off { opacity: 1; }
 
 /* Old-CRT switch-off: a copy of the picture flares, collapses to a bright
    line, then to a dot (and the reverse when switching on). */

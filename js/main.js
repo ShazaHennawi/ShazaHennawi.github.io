@@ -24,6 +24,10 @@ function renderTopbar() {
   // close the CV menu when clicking elsewhere
   const menu = el.querySelector(".cv-menu");
   if (menu) document.addEventListener("click", e => { if (!menu.contains(e.target)) menu.open = false; });
+  // once the page scrolls, the bar floats over the light paper card: give the link a frosted backing
+  const onScroll = () => el.classList.toggle("scrolled", window.scrollY > 10);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 }
 
 /* ---------- contact section ---------- */
