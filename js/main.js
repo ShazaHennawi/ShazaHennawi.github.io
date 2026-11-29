@@ -11,9 +11,19 @@ function renderTopbar() {
   const el = $("#topbar");
   if (!el) return;
   el.className = "topbar";
+  const cvs = SITE.cvs || [];
+  const cv = cvs.length === 1
+    ? `<a class="cv-btn" href="${esc(cvs[0].url)}" target="_blank" rel="noopener">My CV</a>`
+    : `<details class="cv-menu">
+        <summary class="cv-btn">My CV <span aria-hidden="true">▾</span></summary>
+        <div class="cv-list">${cvs.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)} <span aria-hidden="true">↗</span></a>`).join("")}</div>
+      </details>`;
   el.innerHTML = `
     <a class="back-link" href="index.html">Back to my living room</a>
-    <a class="cv-btn" href="${esc(SITE.cvUrl)}" target="_blank" rel="noopener">My CV</a>`;
+    ${cvs.length ? cv : ""}`;
+  // close the CV menu when clicking elsewhere
+  const menu = el.querySelector(".cv-menu");
+  if (menu) document.addEventListener("click", e => { if (!menu.contains(e.target)) menu.open = false; });
 }
 
 /* ---------- contact section ---------- */

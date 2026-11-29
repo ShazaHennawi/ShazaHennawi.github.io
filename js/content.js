@@ -11,7 +11,12 @@
 const SITE = {
   name: "Shaza Hennawi",
   email: "shaza.hennawi.sh@gmail.com",
-  cvUrl: "https://drive.google.com/file/d/10JOWdrhpfDWQbmIBTwKmY2esDg6a7mm6/view?usp=sharing",
+  // CVs shown under the "My CV" button. Put the PDFs in assets/cv/.
+  // With one CV the button opens it directly; with several it shows a small menu.
+  cvs: [
+    { label: "Product Designer CV", url: "assets/cv/Shaza_Hennawi_CV_Product_Designer.pdf" },
+    { label: "Visual Designer CV",  url: "assets/cv/Shaza_Hennawi_CV_Visual_Designer.pdf" },
+  ],
 
   // Social links on the About page. Leave url as "" to hide one.
   socials: [

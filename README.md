@@ -8,7 +8,7 @@ Open **`js/content.js`**. That one file holds everything that changes often:
 
 | What | Where in `content.js` |
 |---|---|
-| Email, CV link, social links | `SITE` |
+| Email, CVs (PDFs in `assets/cv/`), social links | `SITE` |
 | Living-room speech bubbles | `ROOM` |
 | Featured projects | `PROJECTS` |
 | Graphic & animation work | `GRAPHICS` |

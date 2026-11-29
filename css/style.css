@@ -53,6 +53,22 @@ body.page {
   transition: transform .2s ease;
 }
 .cv-btn:hover { transform: translateY(-2px) rotate(-2deg); }
+/* "My CV" menu with several CVs */
+.cv-menu { position: relative; pointer-events: auto; }
+.cv-menu summary { list-style: none; cursor: pointer; display: inline-block; user-select: none; }
+.cv-menu summary::-webkit-details-marker { display: none; }
+.cv-menu summary span { display: inline-block; margin-left: 4px; transition: transform .2s; }
+.cv-menu[open] summary span { transform: rotate(180deg); }
+.cv-list {
+  position: absolute; right: 0; top: calc(100% + 8px); min-width: 210px;
+  background: #fff; border-radius: 14px; padding: 6px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+.cv-list a {
+  display: block; padding: 10px 14px; border-radius: 10px;
+  color: var(--ink); text-decoration: none; font-size: 13px; font-weight: 600; white-space: nowrap;
+}
+.cv-list a:hover, .cv-list a:focus-visible { background: var(--yellow); }
 
 .sheet {
   position: relative;
