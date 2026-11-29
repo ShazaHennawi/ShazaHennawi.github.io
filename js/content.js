@@ -102,14 +102,6 @@ const PROJECTS = [
     media: { type: "monitor", src: "assets/img/projects/skyfy-screen.jpg" },
     live: { label: "live", url: "https://skyfy.me/" },
   },
-  { // MindMeld
-    color: "#fbefc7", ink: "#633806",
-    category: "UX/UI design",
-    title: "An AI-powered study companion",
-    year: "",
-    media: { type: "image", src: "assets/img/projects/mindmeld-phone.png" },
-    live: null,
-  },
   { // Researchpreneurs
     color: "#efedff", ink: "#3c3489",
     category: "Brand and UX redesign",
