@@ -1,0 +1,141 @@
+/* Living room interactions. Text lives in content.js (ROOM). */
+(() => {
+  const W = 1440, H = 900;
+  const ZOOM = 0.9; // 1 = room fills the screen; lower = zoomed out (soft blurred room around the edges)
+  const body = document.body;
+  const vp = document.getElementById("viewport");
+  const stage = document.getElementById("stage");
+
+  /* ---------- scale the 1440×900 room to the screen ---------- */
+  function fit() {
+    const vw = innerWidth, vh = innerHeight;
+    const cover = Math.max(vw / W, vh / H);
+    // On tall/narrow screens, cropping would hide most of the room → fill height and allow panning.
+    const pan = vw / vh < 1.1;
+    const s = pan ? vh / H : cover * ZOOM;
+    stage.style.transform = `scale(${s})`;
+    vp.classList.toggle("pan", pan);
+    body.classList.toggle("pan-mode", pan);
+    if (pan) {
+      stage.style.left = "0px"; stage.style.top = "0px";
+      vp.style.width = "100%";
+      stage.parentElement.style.setProperty("--w", W * s + "px");
+      spacer.style.width = W * s + "px";
+    } else {
+      stage.style.left = (vw - W * s) / 2 + "px";
+      stage.style.top = (vh - H * s) / 2 + "px";
+      spacer.style.width = "0px";
+    }
+    // Let the fixed intro box / moon sit inside the room's border (not the screen edge)
+    const r = stage.getBoundingClientRect();
+    const root = document.documentElement.style;
+    root.setProperty("--room-left", pan ? "0px" : Math.max(0, r.left) + "px");
+    root.setProperty("--room-top", pan ? "0px" : Math.max(0, r.top) + "px");
+    root.setProperty("--room-w", pan ? vw + "px" : Math.min(vw, r.width) + "px");
+    return pan;
+  }
+  const spacer = document.createElement("div");
+  spacer.style.cssText = "height:1px;pointer-events:none";
+  vp.appendChild(spacer);
+  const startPan = fit();
+  if (startPan) vp.scrollLeft = (vp.scrollWidth - vp.clientWidth) * 0.35;
+  addEventListener("resize", fit);
+  vp.addEventListener("scroll", () => document.querySelector(".hint")?.classList.add("hide"), { once: true });
+
+  /* ---------- day / night ---------- */
+  const swapImgs = [...document.querySelectorAll("[data-night]")];
+  swapImgs.forEach(img => { img.dataset.day = img.getAttribute("src"); });
+  let night = false;
+  try { night = localStorage.getItem("room-mode") === "night"; } catch {}
+  if (!localStorageAvailable() && location.hash === "#night") night = true;
+
+  function setMode(isNight, animate = true) {
+    night = isNight;
+    body.classList.toggle("night", night);
+    body.classList.remove("tv-off");
+    swapImgs.forEach(img => { img.src = night ? img.dataset.night : img.dataset.day; });
+    document.getElementById("knob").textContent = night ? "🌛" : "🌞";
+    try { localStorage.setItem("room-mode", night ? "night" : "day"); } catch {}
+    watered = false;
+    renderPlant();
+    typeIntro((night ? ROOM.night : ROOM.day).intro, animate);
+  }
+  function localStorageAvailable() { try { localStorage.setItem("_t", "1"); localStorage.removeItem("_t"); return true; } catch { return false; } }
+
+  document.getElementById("toggle").addEventListener("click", () => setMode(!night));
+  document.getElementById("lamp").addEventListener("click", () => setMode(!night));
+
+  // preload night images so the switch is instant
+  addEventListener("load", () => swapImgs.forEach(i => { const p = new Image(); p.src = i.dataset.night; }));
+
+  /* ---------- typewriter intro ---------- */
+  const introEl = document.getElementById("intro");
+  const introText = document.getElementById("intro-text");
+  let typing;
+  function typeIntro(lines, animate = true) {
+    clearTimeout(typing);
+    const full = lines.join("\n");
+    introEl.classList.remove("done");
+    if (!animate || matchMedia("(prefers-reduced-motion: reduce)").matches) { introText.textContent = full; introEl.classList.add("done"); return; }
+    const chars = [...full]; // handles emoji correctly
+    let i = 0;
+    (function step() {
+      introText.textContent = chars.slice(0, ++i).join("");
+      if (i < chars.length) typing = setTimeout(step, chars[i - 1] === "\n" ? 350 : 28);
+      else setTimeout(() => introEl.classList.add("done"), 1500);
+    })();
+  }
+
+  /* ---------- plant ---------- */
+  let watered = false;
+  const plant = document.getElementById("plant");
+  const bubble = document.getElementById("plant-bubble");
+  function renderPlant() {
+    bubble.textContent = watered ? ROOM.plantHappy : (night ? ROOM.night : ROOM.day).plantThirsty;
+  }
+  document.getElementById("water").addEventListener("click", () => {
+    const drops = document.getElementById("drops");
+    for (let i = 0; i < 7; i++) {
+      const d = document.createElement("span");
+      d.style.left = (Math.random() * 60 - 20) + "px";
+      d.style.animationDelay = i * 0.08 + "s";
+      drops.appendChild(d);
+      setTimeout(() => d.remove(), 1600);
+    }
+    watered = true;
+    renderPlant();
+    plant.classList.remove("happy"); void plant.offsetWidth; plant.classList.add("happy");
+  });
+
+  /* ---------- phone ---------- */
+  const phone = document.getElementById("phone");
+  const phoneBubble = document.getElementById("phone-bubble");
+  phone.addEventListener("click", () => {
+    phone.classList.remove("ringing"); void phone.offsetWidth; phone.classList.add("ringing");
+    phoneBubble.classList.add("show");
+    clearTimeout(phone._t);
+    phone._t = setTimeout(() => phoneBubble.classList.remove("show"), 5000);
+  });
+
+  /* ---------- TV: at night a click only switches it off / on (no page change) ---------- */
+  document.querySelector(".tv").addEventListener("click", e => {
+    if (!night) return; // daytime: the TV opens the graphics page
+    e.preventDefault();
+    const off = body.classList.toggle("tv-off");
+    if (off) typeIntro(["Thank you 💚", "Sweet dreams 🌙"]);
+    else typeIntro(ROOM.night.intro);
+  });
+
+  /* ---------- record player ---------- */
+  const audio = document.getElementById("jazz");
+  const timeEl = document.getElementById("record-time");
+  const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+  document.getElementById("record").addEventListener("click", () => {
+    if (audio.paused) audio.play().catch(() => {}); else audio.pause();
+  });
+  audio.addEventListener("play", () => { body.classList.add("playing"); document.getElementById("record-ico").textContent = "♫"; });
+  audio.addEventListener("pause", () => { body.classList.remove("playing"); document.getElementById("record-ico").textContent = "▶"; });
+  audio.addEventListener("timeupdate", () => { timeEl.textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration || 0)}`; });
+
+  setMode(night, true);
+})();

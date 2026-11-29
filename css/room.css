@@ -1,0 +1,135 @@
+/* Living room (home page) */
+:root { --mono: "JetBrains Mono", ui-monospace, monospace; --teal: #13a18e; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #3f6f6c; font-family: var(--mono); }
+body.night { background: #12262b; }
+
+/* The room is a fixed 1440×900 canvas, scaled to fill the screen.
+   On narrow/tall screens it fills the height and you can swipe sideways. */
+.viewport { position: fixed; inset: 0; overflow: hidden; }
+/* Blurred copy of the room behind the zoomed-out stage, so the edges never show empty bars */
+.viewport::before {
+  content: ""; position: fixed; inset: -40px; z-index: -1;
+  background: url("../assets/img/room/bg-day.jpg") center / cover;
+  filter: blur(18px) brightness(.85);
+}
+body.night .viewport::before { background-image: url("../assets/img/room/bg-night.jpg"); }
+.stage { box-shadow: 0 0 60px rgba(0,0,0,.25); overflow: hidden; } /* keep items like the lamp inside the room's edge */
+.viewport.pan { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.viewport.pan::-webkit-scrollbar { display: none; }
+.stage { position: absolute; left: 0; top: 0; width: 1440px; height: 900px; transform-origin: 0 0; }
+
+.layer, .item, .hotspot, .bubble, .water-btn, .tag, .drops { position: absolute; }
+.layer, .item img { display: block; width: 100%; height: auto; }
+.layer { pointer-events: none; }
+.bg { left: 0; top: 0; width: 1440px; height: 900px; object-fit: cover; }
+img { user-select: none; -webkit-user-drag: none; }
+
+button.item, button.hotspot { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }
+.item { transition: transform .35s cubic-bezier(.3,1.6,.5,1), filter .35s; }
+.item.link:hover, .item.link:focus-visible, .lamp:hover, .phone:hover { transform: translateY(-6px) scale(1.015); filter: drop-shadow(0 12px 14px rgba(0,0,0,.18)); }
+.item:focus-visible, .hotspot:focus-visible, .water-btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; border-radius: 12px; }
+
+/* labels */
+.tag {
+  background: rgba(57, 178, 170, .9); color: #fff; text-decoration: none; white-space: nowrap;
+  font-size: 13px; padding: 4px 10px; border-radius: 6px; letter-spacing: .02em;
+  box-shadow: 0 4px 12px rgba(0,0,0,.12); transition: transform .3s;
+}
+.item.link .tag { opacity: .95; }
+.item.link:hover .tag { transform: translateY(-4px) rotate(-3deg); }
+.tv-tag { font-size: 11px; line-height: 1.3; white-space: normal; transform: rotate(0); }
+.tv-tag:hover { transform: rotate(-3deg) scale(1.05); }
+
+/* TV: grows slightly from its base on hover, so it stays standing on the sideboard */
+.tv { transform-origin: 50% 96%; }
+.item.link.tv:hover, .item.link.tv:focus-visible { transform: scale(1.025); filter: drop-shadow(0 6px 8px rgba(0,0,0,.15)); }
+.tv .screen-off { position: absolute; left: 0; top: 0; width: 100%; opacity: 0; transition: opacity .6s; pointer-events: none; }
+body.tv-off .tv .screen-off { opacity: 1; }
+
+/* Sideboard snacks: doors fade on hover to reveal snacks */
+.snacks-wrap .snacks { position: absolute; opacity: 0; transform: translateY(8px) scale(.96); transition: .4s cubic-bezier(.3,1.5,.5,1); z-index: 2; pointer-events: none; }
+.snacks-wrap .sideboard { position: relative; width: 100%; }
+.snacks-wrap:hover .snacks { opacity: 1; transform: none; }
+
+/* Plant */
+.plant { transform-origin: 50% 100%; transition: transform .6s; }
+.plant.happy { animation: sway 1.4s ease-in-out 2; }
+@keyframes sway { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-3deg) scale(1.03); } 75% { transform: rotate(3deg) scale(1.03); } }
+.bubble {
+  background: rgba(57, 160, 165, .85); color: #fff; font-size: 11px; line-height: 1.35; white-space: pre-line;
+  padding: 7px 10px; border-radius: 8px; backdrop-filter: blur(4px); min-width: 80px;
+  transition: opacity .3s, transform .3s;
+}
+.water-btn {
+  background: #fff; border: 0; border-radius: 6px; padding: 3px 9px; font: 12px var(--mono); cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15); transition: transform .2s;
+}
+.water-btn:hover { transform: scale(1.08) rotate(-3deg); }
+.drops span { position: absolute; width: 7px; height: 10px; background: #6cc6ff; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; animation: drop .9s ease-in forwards; }
+@keyframes drop { from { transform: translateY(-30px); opacity: 1; } to { transform: translateY(60px); opacity: 0; } }
+
+/* Phone */
+.phone.ringing { animation: ring .12s linear 8; }
+@keyframes ring { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-8deg); } 75% { transform: rotate(8deg); } }
+.phone-bubble { opacity: 0; transform: translateY(6px); pointer-events: none; }
+.phone-bubble.show { opacity: 1; transform: none; pointer-events: auto; }
+.phone-bubble a { color: #fff; }
+
+/* Record player */
+.record .pill {
+  position: absolute; left: 44px; top: 18px; background: #fff; border-radius: 6px; padding: 4px 10px;
+  font: 12px var(--mono); color: #333; box-shadow: 0 2px 8px rgba(0,0,0,.18); white-space: nowrap; transition: transform .2s;
+}
+.record:hover .pill { transform: scale(1.06); }
+body.playing .record .ico { display: inline-block; animation: spin 2s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+
+/* Night */
+.night-only { opacity: 0; transition: opacity .8s; }
+body.night .night-only { opacity: 1; }
+.glow { mix-blend-mode: screen; }
+.layer, .item img { transition: opacity .5s; }
+
+/* Fixed UI */
+.intro {
+  position: fixed; left: calc(var(--room-left, 0px) + clamp(12px, 2.5vw, 36px)); top: calc(var(--room-top, 0px) + clamp(12px, 2.5vw, 22px)); z-index: 10;
+  /* ends before the day/night switch in the middle */
+  width: min(560px, calc(var(--room-w, 100vw) - 24px), calc(50vw - 60px - var(--room-left, 0px) - clamp(12px, 2.5vw, 36px))); min-height: 150px; padding: 18px 22px; border-radius: 14px;
+  background: linear-gradient(180deg, rgba(19,161,142,.95) 0%, rgba(19,161,142,0) 100%);
+  color: #fff; pointer-events: none;
+}
+body.night .intro { background: linear-gradient(180deg, rgba(20,40,48,.9) 0%, rgba(20,40,48,0) 100%); padding-left: 64px; }
+.intro p { margin: 0; font-size: clamp(11px, 1vw, 15px); line-height: 1.6; white-space: pre-line; text-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.intro p::after { content: "▍"; animation: blink 1s steps(1) infinite; opacity: .8; }
+.intro.done p::after { display: none; }
+@keyframes blink { 50% { opacity: 0; } }
+.moon { position: fixed; left: calc(var(--room-left, 0px) + 18px); top: calc(var(--room-top, 0px) + 26px); z-index: 11; color: #fff; font-size: 40px; opacity: 0; transition: opacity .6s; pointer-events: none; }
+body.night .moon { opacity: 1; }
+
+.toggle {
+  position: fixed; left: 50%; top: 22px; transform: translateX(-50%); z-index: 12;
+  width: 82px; height: 41px; border-radius: 999px; border: 0; background: rgba(255,255,255,.92); cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,.15);
+}
+.toggle .knob {
+  position: absolute; top: 4px; left: 45px; width: 33px; height: 33px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 20px; background: #fde68a; transition: left .4s cubic-bezier(.3,1.5,.5,1), background .4s;
+}
+body.night .toggle .knob { left: 4px; background: #fbd38d; }
+
+.hint { display: none; position: fixed; bottom: 16px; right: 16px; z-index: 10; margin: 0; padding: 6px 12px; border-radius: 999px; background: rgba(0,0,0,.45); color: #fff; font-size: 12px; pointer-events: none; transition: opacity .6s; }
+.pan-mode .hint { display: block; }
+.hint.hide { opacity: 0; }
+
+@media (max-width: 700px) {
+  .toggle { top: auto; bottom: 16px; left: 16px; transform: none; }
+  .intro { width: calc(100vw - 24px); }
+  .intro p { font-size: 12px; }
+  .hint { bottom: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

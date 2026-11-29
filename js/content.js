@@ -1,0 +1,226 @@
+/* =====================================================================
+   SITE CONTENT — edit this file to update your website.
+   ---------------------------------------------------------------------
+   • To ADD something: copy one { ... } block, paste it, change the text.
+   • To REMOVE something: delete its { ... } block (and the comma after).
+   • To REORDER: move blocks up or down.
+   • Images go in /assets/img/... and you point to them by path.
+   Save, refresh the browser — done. No build step.
+   ===================================================================== */
+
+const SITE = {
+  name: "Shaza Hennawi",
+  email: "shaza.hennawi.sh@gmail.com",
+  cvUrl: "https://drive.google.com/file/d/10JOWdrhpfDWQbmIBTwKmY2esDg6a7mm6/view?usp=sharing",
+
+  // Social links on the About page. Leave url as "" to hide one.
+  socials: [
+    { icon: "instagram", url: "https://instagram.com/shaza_studioo" },
+    { icon: "linkedin",  url: "https://www.linkedin.com/in/shaza-hennawi-b8a890184/" },
+    { icon: "tiktok",    url: "" },
+    { icon: "pinterest", url: "" },
+  ],
+
+  // Contact form. Leave formEndpoint empty to open the visitor's email app.
+  // For real form submissions, create a free form at https://formspree.io
+  // and paste its URL here, e.g. "https://formspree.io/f/abcdwxyz".
+  formEndpoint: "",
+};
+
+/* ---------------------------------------------------------------------
+   LIVING ROOM (home page) speech bubbles
+   --------------------------------------------------------------------- */
+const ROOM = {
+  day: {
+    intro: [
+      "Hey!",
+      "Welcome to the living room of a product designer ✨",
+      "It reacts ⚡️ It teaches 🧩 It plays 🎮.",
+      "That’s how I build products too.",
+      "Scroll. Hover. Click. Stay curious. 👀",
+    ],
+    plantThirsty: "I am\nthirsty 🌱\nWater me\nplease 🥹",
+  },
+  night: {
+    intro: [
+      "It’s getting late 🌙",
+      "I need some rest now 😴",
+      "Could you turn the TV off, please? 📺",
+      "Let’s save a little electricity 🌱⚡",
+      "Good night 🌙",
+    ],
+    plantThirsty: "A little water?\nBefore bed\nplease 🌱🤍",
+  },
+  plantHappy: "Ahh 😌\nRefreshing\nThank you 💚",
+
+  // The little snake by the plant. Each click shows the next line.
+  snake: {
+    day: [
+      "Psst… you can\nunderstand me?\nSsseems you\nspeak snake 🐍",
+      "Don’t mind me.\nI’m guarding the\nsnacks in the\ncabinet 🍪",
+      "If I had a house,\nit’d be the one with\nthe best typography ✨",
+      "Hiss-tory lesson:\nevery great product\nstarts as a\nmessy sketch ✏️",
+      "Click the sofa.\nSsshaza has\nssstories 🛋️",
+    ],
+    night: [
+      "Ssshh… the room\nis sssleeping 🌙",
+      "Even ssnakes need\nbeauty sleep 😴",
+      "Turn off the TV,\nhuman. Pleassse 📺",
+    ],
+  },
+};
+
+/* ---------------------------------------------------------------------
+   FEATURED PROJECTS (projects.html) — shown as folder cards
+   ---------------------------------------------------------------------
+   Cards are numbered automatically (01, 02, …) in the order below.
+   color     : folder colour (any CSS colour)
+   ink       : text colour on that folder (use a dark shade of the folder colour)
+   category  : text on the folder tab
+   title     : one-line description
+   year      : optional, e.g. "2025" — leave "" to hide
+   media     : { type: "monitor", src: "screenshot.jpg" }  → shown inside a monitor
+               { type: "image",   src: "phone.png" }       → shown as-is
+   live      : optional link people can use → shown as a "live ↗" sticker
+               e.g. { label: "live", url: "https://..." }   (or null for none)
+   caseStudy : optional page on THIS site, e.g. "researchpreneurs.html"
+   --------------------------------------------------------------------- */
+const PROJECTS = [
+  { // Tuck
+    color: "#faa5cf", ink: "#72243e",
+    category: "AI-native product design",
+    title: "Personal AI companion and calm daily digest",
+    year: "2025",
+    media: { type: "monitor", src: "" },
+    live: null,
+  },
+  { // Skyfy
+    color: "#ffd640", ink: "#633806",
+    category: "UX/UI design",
+    title: "B2B e-commerce dashboard and automation platform",
+    year: "2022",
+    media: { type: "monitor", src: "assets/img/projects/skyfy-screen.jpg" },
+    live: { label: "live", url: "https://skyfy.me/" },
+  },
+  { // MindMeld
+    color: "#fbefc7", ink: "#633806",
+    category: "UX/UI design",
+    title: "An AI-powered study companion",
+    year: "",
+    media: { type: "image", src: "assets/img/projects/mindmeld-phone.png" },
+    live: null,
+  },
+  { // Researchpreneurs
+    color: "#efedff", ink: "#3c3489",
+    category: "Brand and UX redesign",
+    title: "A global R&D marketplace connecting startups and businesses with vetted experts",
+    year: "2025",
+    media: { type: "monitor", src: "assets/img/projects/researchpreneurs-screen.jpg" },
+    live: { label: "live", url: "https://researchpreneurs.com/" },
+    caseStudy: "researchpreneurs.html",
+  },
+  { // This living room portfolio
+    color: "#defbff", ink: "#085041",
+    category: "Interactive web design",
+    title: "A living room that lives inside your browser, where exploration replaces navigation",
+    year: "",
+    media: { type: "monitor", src: "assets/img/projects/living-room-screen.jpg" },
+    live: null,
+  },
+  { // HML Facility Management
+    color: "#d5f9e0", ink: "#27500a",
+    category: "Mobile app design",
+    title: "Connecting blue-collar workers with service opportunities in the UAE",
+    year: "2022",
+    media: { type: "image", src: "assets/img/projects/hml-phone.png" },
+    live: { label: "live app", url: "https://play.google.com/store/apps/details?id=com.bluetech.hmluser&hl=en" },
+  },
+];
+
+/* ---------------------------------------------------------------------
+   GRAPHIC & ANIMATION PROJECTS (graphics.html)
+   type: "image", "video" or "carousel".
+   • video    : add poster (optional) and autoplay: true for short silent
+                loops, false to show play controls.
+   • carousel : a swipeable multi-slide post. List the images in slides,
+                in order: slides: ["a.jpg", "b.jpg", ...]
+   caption is optional — leave "" to show the piece on its own.
+   --------------------------------------------------------------------- */
+const GRAPHICS = [
+  { type: "image", src: "assets/img/graphics/collage-hands.png", caption: "" },
+  { type: "video", src: "assets/media/uranus-ad.mp4", poster: "assets/img/graphics/uranus-poster.png", autoplay: false, caption: "" },
+  { type: "video", src: "assets/media/graphic-loop.mp4", autoplay: true, caption: "" },
+  { type: "image", src: "assets/img/graphics/felt.jpg", caption: "" },
+  { type: "carousel", caption: "The peak-end rule · carousel post",
+    slides: [
+      "assets/img/graphics/peak-end-1.jpg",
+      "assets/img/graphics/peak-end-2.jpg",
+      "assets/img/graphics/peak-end-3.jpg",
+      "assets/img/graphics/peak-end-4.jpg",
+    ] },
+  { type: "carousel", caption: "I’ll defend the extra click · carousel post",
+    slides: [
+      "assets/img/graphics/extra-click-1.jpg",
+      "assets/img/graphics/extra-click-2.jpg",
+      "assets/img/graphics/extra-click-3.jpg",
+      "assets/img/graphics/extra-click-4.jpg",
+    ] },
+  { type: "video", src: "assets/media/carfax-wheel.mp4", autoplay: true, caption: "" },
+  { type: "carousel", caption: "Social media work for clients, before AI",
+    slides: [
+      "assets/img/graphics/social-1.jpg",
+      "assets/img/graphics/social-2.jpg",
+      "assets/img/graphics/social-3.jpg",
+      "assets/img/graphics/social-4.jpg",
+      "assets/img/graphics/social-5.jpg",
+    ] },
+];
+
+/* ---------------------------------------------------------------------
+   ABOUT PAGE
+   --------------------------------------------------------------------- */
+const SKILLS = [
+  { title: "UX & UI Design", image: "assets/img/about/skill-ux-ui.png",
+    text: "User research, information architecture, user flows and high-fidelity interfaces, guided by usability testing, A/B tests and behavioural data. Accessible by default (WCAG, ARIA, reduced motion)." },
+  { title: "Product Design", image: "assets/img/about/skill-product.png",
+    text: "End-to-end products from discovery and MVP scoping to rapid prototyping, design systems and developer handoff, across websites, apps and data-heavy B2B tools." },
+  { title: "Visual, Brand & Motion Design", image: "assets/img/about/skill-visual-motion.png",
+    text: "Brand identities, logos, typography and colour systems, iconography, infographics, social and print assets, plus motion graphics, short-form animation and micro-interactions." },
+  { title: "Design Systems & Code", image: "assets/img/about/skill-web.png",
+    text: "Figma component and token libraries, interaction and motion standards, and responsive sites prototyped and built directly in code with Claude Code and LLM APIs." },
+];
+
+// Icons available: tv-yellow, tv-mint, tv-blue, tv-pink, tv-green, tv-lime
+const EXPERIENCE = [
+  { role: "Founder & Designer", company: "Shaza Studio, Berlin", dates: "2026 – Present", icon: "tv-pink",
+    text: "Run an independent design studio creating brand identities, logos, social media posts and assets, animations and print layouts for clients." },
+  { role: "UX/UI Designer (Freelance)", company: "ResearchPreneurs", dates: "Aug 2025 – Oct 2025", icon: "tv-yellow",
+    text: "Sole designer, working directly with the founders to lead a full product rebrand and a cohesive web ecosystem. Redesigned onboarding and expert-matching flows through AI-assisted prototyping in Figma Make and usability testing, improving task-completion rates." },
+  { role: "Interaction Designer", company: "CARFAX Europe, Berlin", dates: "2023 – 2025", icon: "tv-mint",
+    text: "Ran user research across multiple markets and shipped improvements to multi-step, responsive journeys built to WCAG standards. Used A/B tests and behavioural data to improve conversion, and grew the Figma component and design-token library with new motion standards." },
+  { role: "UX/UI Designer", company: "DIB GmbH", dates: "2022 – 2023", icon: "tv-blue",
+    text: "Owned Skyfy, a B2B e-commerce analytics platform, from concept to launch with a design system built from zero. Skyfy delivers an average 30% lift in shop sales and saves merchants about 10 hours per week." },
+  { role: "UX Designer", company: "Blue-Tech Company", dates: "2022", icon: "tv-green",
+    text: "Designed and shipped a mobile-first, bilingual (Arabic/English) repair-service app for the UAE market, across right-to-left and left-to-right layouts." },
+  { role: "Visual & Motion Designer", company: "Uranus Digital Marketing Agency", dates: "2021 – 2022", icon: "tv-lime",
+    text: "Created marketing visuals, newsletters, infographics, iconography, motion graphics and social video for client campaigns, including custom graphics for PASS2PAST, a Valencia tourism app." },
+];
+
+const TECH_STACK = [
+  { title: "Design & Prototyping", tools: "Figma (components, variables, tokens, libraries) · Adobe Illustrator · Photoshop · InDesign · XD" },
+  { title: "Motion & Video",       tools: "After Effects · Premiere Pro · Micro-interactions" },
+  { title: "AI-Assisted Design",   tools: "Claude Code · Claude Design · Cursor · Figma Make · v0 · Stitch · UX Pilot · Nano Banana · Canva Magic Studio" },
+  { title: "Code & AI Engineering", tools: "HTML · CSS · JavaScript · SQL · LLM APIs · AI agents · Prompt engineering" },
+  { title: "Languages",            tools: "English (C1) · Arabic (native) · German (A2, working toward B1)" },
+];
+
+// Each string is one paragraph. Use \n for a line break inside a paragraph.
+const BEHIND_THE_ROOM = [
+  "I didn’t arrive at design through a straight line.\nIt was more like a collection of detours, experiments, and curious side quests that slowly started to talk to each other.",
+  "I’ve moved between worlds. Graphic design, UX/UI, animation, storytelling, research, and interactive systems. Each experience left a fingerprint. Some taught me structure, some taught me empathy, some taught me how delightful chaos can be when it’s guided by intention.",
+  "My way of thinking is a collage.\nI borrow from everything I’ve learned, seen, tested, and broken.",
+  "I connect patterns that don’t always look related at first. That’s where my ideas come from. Slightly chaotic, deeply intentional, and always original.",
+  "I’m passionate about creating digital experiences that feel alive. Products that react, teach, and invite curiosity. Interfaces that don’t just work, but communicate, surprise, and make people feel something while using them.",
+  "Design, for me, is not about perfection.\nIt’s about clarity born from complexity. Turning noise into meaning. Making systems feel human.",
+  "This space is a reflection of how I think, how I design, and how I explore.",
+];
