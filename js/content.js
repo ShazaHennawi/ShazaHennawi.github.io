@@ -119,6 +119,14 @@ const PROJECTS = [
     live: { label: "live", url: "https://researchpreneurs.com/" },
     caseStudy: "researchpreneurs.html",
   },
+  { // La Famiglia
+    color: "#ffd9c7", ink: "#7a2a12",
+    category: "Interactive web design",
+    title: "A playful trattoria website: meet the family, rearrange the family wall and beat Grandpa at Pasta Tris",
+    year: "",
+    media: { type: "monitor", src: "assets/img/projects/la-famiglia-screen.jpg" },
+    live: { label: "live", url: "https://lafamiglia5.netlify.app/" },
+  },
   { // This living room portfolio
     color: "#defbff", ink: "#085041",
     category: "Interactive web design",
@@ -147,6 +155,28 @@ const PROJECTS = [
    caption is optional — leave "" to show the piece on its own.
    --------------------------------------------------------------------- */
 const GRAPHICS = [
+  { type: "carousel", caption: "Product design explained by a ketchup bottle · carousel post",
+    slides: [
+      "assets/img/graphics/ketchup-1.jpg",
+      "assets/img/graphics/ketchup-2.jpg",
+      "assets/img/graphics/ketchup-3.jpg",
+      "assets/img/graphics/ketchup-4.jpg",
+      "assets/img/graphics/ketchup-5.jpg",
+      "assets/img/graphics/ketchup-6.jpg",
+      "assets/img/graphics/ketchup-7.jpg",
+      "assets/img/graphics/ketchup-8.jpg",
+      "assets/img/graphics/ketchup-9.jpg",
+    ] },
+  { type: "carousel", caption: "How to stay human in the age of AI · poster series",
+    slides: [
+      "assets/img/graphics/stay-human-1.jpg",
+      "assets/img/graphics/stay-human-2.jpg",
+      "assets/img/graphics/stay-human-3.jpg",
+      "assets/img/graphics/stay-human-4.jpg",
+      "assets/img/graphics/stay-human-5.jpg",
+      "assets/img/graphics/stay-human-6.jpg",
+    ] },
+  { type: "video", src: "assets/media/red-tray.mp4", poster: "assets/img/graphics/red-tray-poster.jpg", autoplay: false, caption: "" },
   { type: "image", src: "assets/img/graphics/collage-hands.png", caption: "" },
   { type: "video", src: "assets/media/uranus-ad.mp4", poster: "assets/img/graphics/uranus-poster.png", autoplay: false, caption: "" },
   { type: "video", src: "assets/media/graphic-loop.mp4", autoplay: true, caption: "" },
