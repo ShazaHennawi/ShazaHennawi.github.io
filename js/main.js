@@ -109,48 +109,108 @@ function renderProjects() {
 function renderGraphics() {
   const el = $("#gallery");
   if (!el) return;
-  el.innerHTML = GRAPHICS.map(g => {
-    const cap = g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : "";
-    if (g.type === "carousel") {
-      const n = g.slides.length;
-      const alt = g.caption || "Carousel post";
-      return `<figure class="carousel reveal">
-        <div class="car-track" tabindex="0" aria-label="${esc(alt)}">
-          ${g.slides.map((s, i) => `<img src="${esc(s)}" alt="${esc(`${alt}, slide ${i + 1} of ${n}`)}" loading="lazy">`).join("")}
-        </div>
-        <button class="car-btn prev" aria-label="Previous slide">‹</button>
-        <button class="car-btn next" aria-label="Next slide">›</button>
-        <span class="car-count">1 / ${n}</span>
-        ${cap}</figure>`;
-    }
-    if (g.type === "video") {
-      const auto = g.autoplay ? "autoplay muted loop playsinline" : "controls playsinline preload=\"metadata\"";
-      return `<figure class="reveal"><video src="${esc(g.src)}" ${g.poster ? `poster="${esc(g.poster)}"` : ""} ${auto}></video>${cap}</figure>`;
-    }
-    return `<figure class="reveal"><img src="${esc(g.src)}" alt="${esc(g.caption || "Graphic design work")}" loading="lazy">${cap}</figure>`;
-  }).join("");
+  const kindOf = g => g.kind || (g.type === "carousel" ? "Carousels" : g.type === "video" ? "Animation" : "Posters & art");
+  const titleOf = g => g.title || g.caption || "";
+  const kinds = ["All", ...new Set(GRAPHICS.map(kindOf))];
+  const count = k => k === "All" ? GRAPHICS.length : GRAPHICS.filter(g => kindOf(g) === k).length;
 
-  // carousel controls: arrows scroll one slide, counter follows the scroll
-  el.querySelectorAll(".carousel").forEach(c => {
-    const track = $(".car-track", c), count = $(".car-count", c);
-    const n = track.children.length;
-    const idx = () => Math.round(track.scrollLeft / track.clientWidth);
-    const go = d => track.scrollTo({ left: (idx() + d) * track.clientWidth, behavior: "smooth" });
-    const update = () => {
-      const i = Math.min(n - 1, Math.max(0, idx()));
-      count.textContent = `${i + 1} / ${n}`;
-      $(".prev", c).disabled = i === 0;
-      $(".next", c).disabled = i === n - 1;
-    };
-    $(".prev", c).addEventListener("click", () => go(-1));
-    $(".next", c).addEventListener("click", () => go(1));
-    track.addEventListener("keydown", e => {
-      if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
-      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
-    });
-    track.addEventListener("scroll", update, { passive: true });
-    update();
+  const chip = g => g.type === "carousel" ? `<span class="g-chip">⧉ ${g.slides.length} slides</span>`
+    : g.type === "video" ? `<span class="g-chip">▶ Animation</span>` : "";
+  const cover = g => g.type === "carousel" ? `<img src="${esc(g.slides[0])}" alt="" loading="lazy">`
+    : g.type === "video" ? `<video src="${esc(g.src)}" ${g.poster ? `poster="${esc(g.poster)}"` : ""} muted loop playsinline preload="metadata"></video>`
+    : `<img src="${esc(g.src)}" alt="" loading="lazy">`;
+
+  el.innerHTML = `
+    <div class="g-filters" role="group" aria-label="Filter projects">
+      ${kinds.map((k, i) => `<button type="button" class="g-filter" data-kind="${esc(k)}" aria-pressed="${i === 0}">${esc(k)} <small>${count(k)}</small></button>`).join("")}
+    </div>
+    <div class="g-grid">
+      ${GRAPHICS.map((g, i) => `
+        <button type="button" class="g-card reveal${g.wide ? " wide" : ""}" data-i="${i}" data-kind="${esc(kindOf(g))}" aria-label="Open ${esc(titleOf(g) || "project")}">
+          <span class="g-media">${cover(g)}${chip(g)}</span>
+          ${titleOf(g) ? `<span class="g-title">${esc(titleOf(g))}</span>` : ""}
+        </button>`).join("")}
+    </div>
+    <div class="g-viewer" role="dialog" aria-modal="true" aria-label="Project viewer" hidden>
+      <div class="g-stage"></div>
+      <p class="g-vtitle"></p>
+      <button type="button" class="g-close" aria-label="Close">✕</button>
+    </div>`;
+
+  // filters
+  const cards = [...el.querySelectorAll(".g-card")];
+  el.querySelectorAll(".g-filter").forEach(b => b.addEventListener("click", () => {
+    el.querySelectorAll(".g-filter").forEach(x => x.setAttribute("aria-pressed", x === b));
+    cards.forEach(c => { c.hidden = !(b.dataset.kind === "All" || c.dataset.kind === b.dataset.kind); });
+  }));
+
+  // videos on cards play silently while they're on screen
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target; if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+  }), { threshold: 0.4 }) : null;
+  el.querySelectorAll(".g-card video").forEach(v => io ? io.observe(v) : v.play().catch(() => {}));
+
+  // big viewer
+  const viewer = $(".g-viewer", el), stage = $(".g-stage", viewer), vtitle = $(".g-vtitle", viewer);
+  let lastCard = null;
+  function open(i, card) {
+    const g = GRAPHICS[i];
+    lastCard = card;
+    viewer.hidden = false; // show first so the carousel can measure its width
+    vtitle.textContent = titleOf(g);
+    if (g.type === "carousel") {
+      const n = g.slides.length, alt = titleOf(g) || "Carousel post";
+      stage.innerHTML = `<div class="carousel">
+        <div class="car-track" tabindex="0" aria-label="${esc(alt)}">
+          ${g.slides.map((s, k) => `<img src="${esc(s)}" alt="${esc(`${alt}, slide ${k + 1} of ${n}`)}">`).join("")}
+        </div>
+        <button type="button" class="car-btn prev" aria-label="Previous slide">‹</button>
+        <button type="button" class="car-btn next" aria-label="Next slide">›</button>
+        <div class="car-dots">${g.slides.map((_, k) => `<span${k ? "" : ' class="on"'}></span>`).join("")}</div>
+      </div>`;
+      initCarousel($(".carousel", stage));
+    } else if (g.type === "video") {
+      stage.innerHTML = `<video src="${esc(g.src)}" ${g.poster ? `poster="${esc(g.poster)}"` : ""} controls autoplay playsinline></video>`;
+    } else {
+      stage.innerHTML = `<img src="${esc(g.src)}" alt="${esc(titleOf(g) || "Graphic design work")}">`;
+    }
+    document.body.style.overflow = "hidden";
+    requestAnimationFrame(() => viewer.classList.add("show"));
+    ($(".car-track", stage) || $(".g-close", viewer)).focus();
+  }
+  function close() {
+    viewer.classList.remove("show");
+    stage.querySelector("video")?.pause();
+    document.body.style.overflow = "";
+    setTimeout(() => { viewer.hidden = true; stage.innerHTML = ""; }, 200);
+    lastCard?.focus();
+  }
+  cards.forEach(c => c.addEventListener("click", () => open(+c.dataset.i, c)));
+  $(".g-close", viewer).addEventListener("click", close);
+  viewer.addEventListener("click", e => { if (e.target === viewer || e.target === stage) close(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !viewer.hidden) close(); });
+}
+
+// carousel controls: arrows/keys scroll one slide, dots follow the scroll
+function initCarousel(c) {
+  const track = $(".car-track", c), dots = [...c.querySelectorAll(".car-dots span")];
+  const n = track.children.length;
+  const idx = () => track.clientWidth ? Math.round(track.scrollLeft / track.clientWidth) : 0;
+  const go = d => track.scrollTo({ left: (idx() + d) * track.clientWidth, behavior: "smooth" });
+  const update = () => {
+    const i = Math.min(n - 1, Math.max(0, idx()));
+    dots.forEach((d, k) => d.classList.toggle("on", k === i));
+    $(".prev", c).disabled = i === 0;
+    $(".next", c).disabled = i === n - 1;
+  };
+  $(".prev", c).addEventListener("click", () => go(-1));
+  $(".next", c).addEventListener("click", () => go(1));
+  track.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
   });
+  track.addEventListener("scroll", update, { passive: true });
+  update();
 }
 
 /* ---------- about ---------- */

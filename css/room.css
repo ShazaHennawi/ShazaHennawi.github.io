@@ -50,7 +50,16 @@ body.tv-off .tv .screen-off { opacity: 1; }
 /* Sideboard snacks: doors fade on hover to reveal snacks */
 .snacks-wrap .snacks { position: absolute; opacity: 0; transform: translateY(8px) scale(.96); transition: .4s cubic-bezier(.3,1.5,.5,1); z-index: 2; pointer-events: none; }
 .snacks-wrap .sideboard { position: relative; width: 100%; }
-.snacks-wrap:hover .snacks { opacity: 1; transform: none; }
+.snacks-wrap:hover .snacks, .snacks-wrap.open .snacks { opacity: 1; transform: none; }
+.snacks-wrap { cursor: pointer; }
+
+/* Pop-up bubbles (snack cabinet, figurine) */
+.pop-bubble { opacity: 0; transform: translateY(6px) scale(.96); pointer-events: none; z-index: 5; }
+.pop-bubble.show { opacity: 1; transform: none; }
+.figure-bubble { min-width: 0; font-size: 13px; font-style: italic; padding: 7px 12px; }
+.figure { transform-origin: 50% 100%; }
+.figure.wiggle { animation: wob .7s ease-in-out; }
+@keyframes wob { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
 
 /* Plant */
 .plant { transform-origin: 50% 100%; transition: transform .6s; }
@@ -101,8 +110,8 @@ body.playing .record .ico { display: inline-block; animation: spin 2s linear inf
 }
 .cert-frame img { display: block; width: 100%; height: auto; border: 5px solid #f6f1e6; box-shadow: inset 0 0 6px rgba(0,0,0,.25); }
 .cert:hover, .cert:focus-visible { transform: rotate(0deg) scale(1.06); filter: drop-shadow(0 12px 14px rgba(0,0,0,.2)); }
-.cert-tag { font-size: 11px; pointer-events: none; }
-.cert:hover + .cert-tag { transform: translateY(-3px) rotate(-3deg); }
+.cert-tag { font-size: 11px; pointer-events: none; transform: translateX(-50%); }
+.cert:hover + .cert-tag { transform: translateX(-50%) translateY(-3px) rotate(-3deg); }
 body.night .cert-frame { filter: brightness(.6) saturate(.8); }
 
 /* Certificate lightbox */

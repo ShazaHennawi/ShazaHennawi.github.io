@@ -7,7 +7,7 @@
   <meta name="description" content="Shaza Hennawi, product & visual designer. Welcome to my living room.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/room.css?v=4">
+  <link rel="stylesheet" href="css/room.css?v=6">
   <link rel="preload" as="image" href="assets/img/room/bg-day.jpg">
 </head>
 <body>
@@ -20,7 +20,10 @@
       <img class="layer night-only glow" src="assets/img/room/lamp-glow.png" style="left:-60px;top:446px;width:295px" alt="">
 
       <img class="layer" src="assets/img/room/bookshelf-day.png" data-night="assets/img/room/bookshelf-night.png" style="left:1224px;top:2px;width:214px" alt="">
-      <img class="layer" src="assets/img/room/shelf-figure.png" style="left:1359px;top:185px;width:77px" alt="">
+      <button class="item figure" id="figure" style="left:1359px;top:185px;width:77px" aria-label="Talk to the figurine">
+        <img src="assets/img/room/shelf-figure.png" alt="">
+      </button>
+      <div class="bubble pop-bubble figure-bubble" id="figure-bubble" style="left:1262px;top:150px" aria-live="polite"></div>
 
       <!-- Record player: plays music -->
       <button class="hotspot record" id="record" style="left:1268px;top:380px;width:160px;height:90px" aria-label="Play music">
@@ -29,10 +32,11 @@
       <audio id="jazz" src="assets/media/jazz.mp3" loop preload="none"></audio>
 
       <!-- Sideboard with secret snacks -->
-      <div class="item snacks-wrap" style="left:812px;top:432px;width:401px;height:262px">
+      <div class="item snacks-wrap" id="snacks" role="button" tabindex="0" aria-label="Open the snack cabinet" style="left:812px;top:432px;width:401px;height:262px">
         <img class="snacks" src="assets/img/room/snacks.png" style="left:130px;top:26px;width:237px" alt="Snack shelf">
         <img class="sideboard" src="assets/img/room/sideboard-day.png" data-night="assets/img/room/sideboard-night.png" alt="">
       </div>
+      <div class="bubble pop-bubble stash-bubble" id="stash-bubble" style="left:820px;top:462px" aria-live="polite"></div>
 
       <!-- TV → graphics page -->
       <a class="item link tv" href="graphics.html" style="left:872px;top:137px;width:278px" aria-label="My graphics and animation projects">
@@ -48,10 +52,10 @@
       <div class="drops" id="drops" style="left:1180px;top:420px"></div>
 
       <!-- Framed certificate on the wall → opens the full certificate -->
-      <button class="item cert" id="cert" style="left:705px;top:225px;width:96px" aria-label="Open my CARFAX certificate of employment">
+      <button class="item cert" id="cert" style="left:672px;top:225px;width:96px" aria-label="Open my CARFAX certificate of employment">
         <span class="cert-frame"><img src="assets/img/room/certificate-thumb.jpg" alt=""></span>
       </button>
-      <span class="tag cert-tag" style="left:690px;top:372px">My CARFAX certificate 📜</span>
+      <span class="tag cert-tag" style="left:720px;top:372px">My CARFAX certificate 📜</span>
 
       <!-- Side table & phone -->
       <img class="layer" src="assets/img/room/side-table-day.png" data-night="assets/img/room/side-table-night.png" style="left:673px;top:410px;width:148px" alt="">
@@ -93,7 +97,7 @@
   <button class="toggle" id="toggle" aria-label="Switch day / night"><span class="knob" id="knob">🌞</span></button>
   <p class="hint">Tip: drag sideways to look around →</p>
 
-  <script src="js/content.js?v=4"></script>
-  <script src="js/room.js?v=4"></script>
+  <script src="js/content.js?v=6"></script>
+  <script src="js/room.js?v=6"></script>
 </body>
 </html>

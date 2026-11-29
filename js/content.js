@@ -70,6 +70,12 @@ const ROOM = {
   },
   plantHappy: "Ahh 😌\nRefreshing\nThank you 💚",
 
+  // Clicking the snack cabinet
+  stash: "You found my\nhidden stash! 🍫\nTake one.\nI won’t tell 🤫",
+
+  // Clicking the figurine on the bookshelf
+  figure: "Always.",
+
   // The little snake by the plant. Each click shows the next line.
   snake: {
     day: [
@@ -156,15 +162,18 @@ const PROJECTS = [
 
 /* ---------------------------------------------------------------------
    GRAPHIC & ANIMATION PROJECTS (graphics.html)
-   type: "image", "video" or "carousel".
-   • video    : add poster (optional) and autoplay: true for short silent
-                loops, false to show play controls.
-   • carousel : a swipeable multi-slide post. List the images in slides,
-                in order: slides: ["a.jpg", "b.jpg", ...]
-   caption is optional — leave "" to show the piece on its own.
+   Shown as a grid of pinned cards. Clicking a card opens it big.
+   type  : "image", "video" or "carousel"
+   title : name shown under the card (and in the big view)
+   kind  : filter group: "Carousels", "Animation" or "Posters & art"
+           (left out → chosen from the type)
+   wide  : true → the card spans the full row (good for landscape videos)
+   • video    : poster = still image shown before it plays (optional).
+                On the card it plays silently; in the big view with sound.
+   • carousel : list the slides in order: slides: ["a.jpg", "b.jpg", ...]
    --------------------------------------------------------------------- */
 const GRAPHICS = [
-  { type: "carousel", caption: "Product design explained by a ketchup bottle · carousel post",
+  { type: "carousel", title: "Product design explained by a ketchup bottle",
     slides: [
       "assets/img/graphics/ketchup-1.jpg",
       "assets/img/graphics/ketchup-2.jpg",
@@ -176,7 +185,7 @@ const GRAPHICS = [
       "assets/img/graphics/ketchup-8.jpg",
       "assets/img/graphics/ketchup-9.jpg",
     ] },
-  { type: "carousel", caption: "How to stay human in the age of AI · poster series",
+  { type: "carousel", title: "How to stay human in the age of AI", kind: "Posters & art",
     slides: [
       "assets/img/graphics/stay-human-1.jpg",
       "assets/img/graphics/stay-human-2.jpg",
@@ -185,27 +194,27 @@ const GRAPHICS = [
       "assets/img/graphics/stay-human-5.jpg",
       "assets/img/graphics/stay-human-6.jpg",
     ] },
-  { type: "video", src: "assets/media/red-tray.mp4", poster: "assets/img/graphics/red-tray-poster.jpg", autoplay: false, caption: "" },
-  { type: "image", src: "assets/img/graphics/collage-hands.png", caption: "" },
-  { type: "video", src: "assets/media/uranus-ad.mp4", poster: "assets/img/graphics/uranus-poster.png", autoplay: false, caption: "" },
-  { type: "video", src: "assets/media/graphic-loop.mp4", autoplay: true, caption: "" },
-  { type: "image", src: "assets/img/graphics/felt.jpg", caption: "" },
-  { type: "carousel", caption: "The peak-end rule · carousel post",
+  { type: "video", title: "Red tray animation", src: "assets/media/red-tray.mp4", poster: "assets/img/graphics/red-tray-poster.jpg" },
+  { type: "image", title: "Hands collage", src: "assets/img/graphics/collage-hands.png" },
+  { type: "video", title: "CARFAX logo animation", src: "assets/media/graphic-loop.mp4", wide: true },
+  { type: "video", title: "Uranus ad", src: "assets/media/uranus-ad.mp4", poster: "assets/img/graphics/uranus-poster.png" },
+  { type: "image", title: "Felt", src: "assets/img/graphics/felt.jpg" },
+  { type: "carousel", title: "The peak-end rule",
     slides: [
       "assets/img/graphics/peak-end-1.jpg",
       "assets/img/graphics/peak-end-2.jpg",
       "assets/img/graphics/peak-end-3.jpg",
       "assets/img/graphics/peak-end-4.jpg",
     ] },
-  { type: "carousel", caption: "I’ll defend the extra click · carousel post",
+  { type: "carousel", title: "I’ll defend the extra click",
     slides: [
       "assets/img/graphics/extra-click-1.jpg",
       "assets/img/graphics/extra-click-2.jpg",
       "assets/img/graphics/extra-click-3.jpg",
       "assets/img/graphics/extra-click-4.jpg",
     ] },
-  { type: "video", src: "assets/media/carfax-wheel.mp4", autoplay: true, caption: "" },
-  { type: "carousel", caption: "Social media work for clients, before AI",
+  { type: "video", title: "CARFAX wheel loop", src: "assets/media/carfax-wheel.mp4", wide: true },
+  { type: "carousel", title: "Social media work for clients, before AI",
     slides: [
       "assets/img/graphics/social-1.jpg",
       "assets/img/graphics/social-2.jpg",

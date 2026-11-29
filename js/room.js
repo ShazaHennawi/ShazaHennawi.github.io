@@ -144,6 +144,28 @@
     else typeIntro(ROOM.night.intro);
   });
 
+  /* ---------- little pop-up bubbles (snack cabinet, figurine) ---------- */
+  function pop(bubble, text, ms = 3500) {
+    bubble.textContent = text;
+    bubble.classList.add("show");
+    clearTimeout(bubble._t);
+    bubble._t = setTimeout(() => bubble.classList.remove("show"), ms);
+  }
+  const snacks = document.getElementById("snacks");
+  function openStash() {
+    snacks.classList.add("open");
+    pop(document.getElementById("stash-bubble"), ROOM.stash);
+    clearTimeout(snacks._t);
+    snacks._t = setTimeout(() => snacks.classList.remove("open"), 3500);
+  }
+  snacks.addEventListener("click", openStash);
+  snacks.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openStash(); } });
+  const figure = document.getElementById("figure");
+  figure.addEventListener("click", () => {
+    figure.classList.remove("wiggle"); void figure.offsetWidth; figure.classList.add("wiggle");
+    pop(document.getElementById("figure-bubble"), ROOM.figure, 2500);
+  });
+
   /* ---------- framed certificate → lightbox ---------- */
   const certBox = document.getElementById("cert-box");
   const certBtn = document.getElementById("cert");
