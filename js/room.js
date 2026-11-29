@@ -128,7 +128,38 @@
   /* ---------- phone ---------- */
   const phone = document.getElementById("phone");
   const phoneBubble = document.getElementById("phone-bubble");
+  // Old-telephone bell, made in code (no sound file): two "brrring"s of
+  // two bell tones switched on and off very fast, like a real bell hammer.
+  let audioCtx, ringOut;
+  function ring() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    audioCtx = audioCtx || new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    if (ringOut) { try { ringOut.disconnect(); } catch {} } // stop a ring that's still playing
+    const t0 = audioCtx.currentTime;
+    const out = ringOut = audioCtx.createGain();
+    out.gain.value = 0.12; // overall volume
+    out.connect(audioCtx.destination);
+    [[0, 0.45], [0.6, 1.05]].forEach(([start, end]) => {
+      const hammer = audioCtx.createGain(); // fast on/off = the bell rattle
+      hammer.gain.setValueAtTime(0, t0);
+      for (let t = start; t < end; t += 1 / 22) {
+        hammer.gain.setValueAtTime(1, t0 + t);
+        hammer.gain.setTargetAtTime(0.15, t0 + t + 0.012, 0.01);
+      }
+      hammer.gain.setValueAtTime(0, t0 + end);
+      hammer.connect(out);
+      [1046, 1318].forEach(f => { // two bell pitches
+        const o = audioCtx.createOscillator();
+        o.type = "triangle"; o.frequency.value = f;
+        o.connect(hammer); o.start(t0 + start); o.stop(t0 + end + 0.05);
+      });
+    });
+  }
+
   phone.addEventListener("click", () => {
+    ring();
     phone.classList.remove("ringing"); void phone.offsetWidth; phone.classList.add("ringing");
     phoneBubble.classList.add("show");
     clearTimeout(phone._t);
