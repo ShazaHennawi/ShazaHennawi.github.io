@@ -152,6 +152,7 @@
     bubble._t = setTimeout(() => bubble.classList.remove("show"), ms);
   }
   const snacks = document.getElementById("snacks");
+  document.getElementById("stash-bubble").textContent = ROOM.stash; // ready for hover
   function openStash() {
     snacks.classList.add("open");
     pop(document.getElementById("stash-bubble"), ROOM.stash);

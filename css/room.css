@@ -55,10 +55,15 @@ body.tv-off .tv .screen-off { opacity: 1; }
 
 /* Pop-up bubbles (snack cabinet, figurine) */
 .pop-bubble { opacity: 0; transform: translateY(6px) scale(.96); pointer-events: none; z-index: 5; }
-.pop-bubble.show { opacity: 1; transform: none; }
+.pop-bubble.show, .snacks-wrap:hover + .stash-bubble { opacity: 1; transform: none; }
 .figure-bubble { min-width: 0; font-size: 13px; font-style: italic; padding: 7px 12px; }
-.figure { transform-origin: 50% 100%; }
-.figure.wiggle { animation: wob .7s ease-in-out; }
+.figure { transform-origin: 50% 100%; animation: glow 2.6s ease-in-out infinite; }
+.figure:hover { animation: none; filter: drop-shadow(0 0 4px #fff6c8) drop-shadow(0 0 12px rgba(255, 214, 80, 1)) drop-shadow(0 0 26px rgba(255, 190, 40, .9)); }
+@keyframes glow { /* pulsing golden glow so visitors know he's clickable */
+  0%, 100% { filter: drop-shadow(0 0 3px rgba(255, 240, 170, .7)) drop-shadow(0 0 8px rgba(255, 210, 80, .35)); }
+  50%      { filter: drop-shadow(0 0 4px #fff6c8) drop-shadow(0 0 12px rgba(255, 214, 80, 1)) drop-shadow(0 0 22px rgba(255, 190, 40, .75)); }
+}
+.figure.wiggle { animation: wob .7s ease-in-out, glow 2.6s ease-in-out infinite; }
 @keyframes wob { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
 
 /* Plant */
@@ -110,8 +115,12 @@ body.playing .record .ico { display: inline-block; animation: spin 2s linear inf
 }
 .cert-frame img { display: block; width: 100%; height: auto; border: 5px solid #f6f1e6; box-shadow: inset 0 0 6px rgba(0,0,0,.25); }
 .cert:hover, .cert:focus-visible { transform: rotate(0deg) scale(1.06); filter: drop-shadow(0 12px 14px rgba(0,0,0,.2)); }
-.cert-tag { font-size: 11px; pointer-events: none; transform: translateX(-50%); }
-.cert:hover + .cert-tag { transform: translateX(-50%) translateY(-3px) rotate(-3deg); }
+/* small label that appears only while hovering the frame */
+.cert-tag {
+  font-size: 9px; padding: 3px 8px; border-radius: 5px; pointer-events: none;
+  opacity: 0; transform: translateX(-50%) translateY(-4px); transition: opacity .2s, transform .2s;
+}
+.cert:hover + .cert-tag, .cert:focus-visible + .cert-tag { opacity: 1; transform: translateX(-50%); }
 body.night .cert-frame { filter: brightness(.6) saturate(.8); }
 
 /* Certificate lightbox */
