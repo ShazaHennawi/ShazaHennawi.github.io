@@ -38,10 +38,9 @@ const SITE = {
     "assets/img/graphics/stay-human-5.jpg",
   ],
 
-  // Contact form. Leave formEndpoint empty to open the visitor's email app.
-  // For real form submissions, create a free form at https://formspree.io
-  // and paste its URL here, e.g. "https://formspree.io/f/abcdwxyz".
-  formEndpoint: "",
+  // Contact form. Messages are delivered to your inbox by FormSubmit (formsubmit.co,
+  // no account needed). Leave formEndpoint empty to open the visitor's email app instead.
+  formEndpoint: "https://formsubmit.co/ajax/shaza.hennawi.sh@gmail.com",
 };
 
 /* ---------------------------------------------------------------------

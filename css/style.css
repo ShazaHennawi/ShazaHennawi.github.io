@@ -141,6 +141,7 @@ body.page {
 }
 .form input:focus, .form textarea:focus { border-bottom-color: var(--ink); }
 .form textarea { min-height: 90px; }
+.form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .form button {
   margin-top: 26px; width: 100%; padding: 14px; border: 0; border-radius: 6px;
   background: var(--ink); color: var(--paper); font: 600 13px var(--mono); text-transform: uppercase;

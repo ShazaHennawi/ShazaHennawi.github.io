@@ -48,6 +48,9 @@ function renderContact() {
       <input id="cf-email" name="email" type="email" placeholder="Your Email" required>
       <label for="cf-msg">Message*</label>
       <textarea id="cf-msg" name="message" placeholder="Your Message" required></textarea>
+      <input type="hidden" name="_subject" value="New message from your website">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit">Submit</button>
       <div class="form-status" role="status"></div>
     </form>`;
@@ -65,8 +68,17 @@ function renderContact() {
     }
     status.textContent = "Sending…";
     try {
-      const res = await fetch(SITE.formEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: new FormData(form) });
-      if (!res.ok) throw new Error();
+      const fd = new FormData(form);
+      fd.set("_replyto", data.email);   // pressing Reply in the email answers the visitor
+      // FormSubmit can take up to a minute to answer: reassure the visitor, and keep the
+      // request alive even if they leave the page
+      const slow = setTimeout(() => { status.textContent = "Still sending, this can take up to a minute ⏳"; }, 4000);
+      let res, json;
+      try {
+        res = await fetch(SITE.formEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: fd, keepalive: true });
+        json = await res.json().catch(() => ({}));
+      } finally { clearTimeout(slow); }
+      if (!res.ok || String(json.success) === "false") throw new Error(json.message);
       form.reset();
       status.textContent = "Thank you! I'll get back to you soon 💌";
     } catch {
