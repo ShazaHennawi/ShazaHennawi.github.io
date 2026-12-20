@@ -149,6 +149,14 @@ const PROJECTS = [
     media: { type: "image", src: "assets/img/projects/hml-phone.png" },
     live: { label: "live app", url: "https://play.google.com/store/apps/details?id=com.bluetech.hmluser&hl=en" },
   },
+  { // Pass2Past
+    color: "#f6e7c8", ink: "#5a3a0a",
+    category: "UI design",
+    title: "A time-travel app: walk to a portal and see your street as it looked decades ago",
+    year: "",
+    media: { type: "image", src: "assets/img/projects/pass2past-phone.jpg" },
+    live: { label: "live app", url: "https://play.google.com/store/apps/details?id=com.uranus.pass2past&hl=en" },
+  },
 ];
 
 /* ---------------------------------------------------------------------
